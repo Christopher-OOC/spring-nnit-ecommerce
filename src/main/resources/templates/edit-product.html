@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit Product</title>
+</head>
+<body>
+<form method="POST" th:action="@{/edit-product/{id}(id=${product.id})}">
+    <div>
+        <label>Name: </label>
+        <input name="name" type="text" th:value="${product.name}" />
+    </div>
+    <div>
+        <label>Description: </label>
+        <input name="description" type="text" th:value="${product.description}" />
+    </div>
+    <div>
+        <label>Quantity: </label>
+        <input name="quantity" type="number" th:value="${product.quantity}" />
+    </div>
+    <div>
+        <label>Price: </label>
+        <input name="price" type="number" th:value="${product.price}" />
+    </div>
+    <div>
+        <label>Image: </label>
+        <input name="file" type="file" th:value="${product.image}" />
+    </div>
+    <div>
+        <button type="submit">Edit Product</button>
+    </div>
+</form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+    <title>Product View</title>
+</head>
+<body>
+    <div class="product__details">
+        <div style="background-color: black;">
+            <img th:src="${product.image}" class="product__image" />
+        </div>
+        <div>
+            <p>Name: [[${product.name}]]</p>
+            <p>Description: [[${product.description}]]</p>
+            <p>Price: [[${product.price}]]</p>
+            <p>Quantity: [[${product.quantity}]]</p>
+        </div>
+    </div>
+</body>
+</html>

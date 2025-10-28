@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 text-gray-800 flex flex-col items-center py-10 px-6">
+
+<header class="text-center mb-10">
+    <h1 class="text-4xl font-extrabold text-indigo-600 mb-2">Start Shopping Like a Billionaire!</h1>
+    <p class="text-gray-600 text-lg">Discover premium products and unbeatable deals!</p>
+</header>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w-full max-w-7xl">
+    <div th:each="product : ${products}"
+         class="bg-white shadow-lg rounded-2xl overflow-hidden transition-transform transform hover:scale-[1.03] duration-300 flex flex-col justify-between">
+
+        <!-- Product Image -->
+        <div class="h-56 overflow-hidden bg-gray-100">
+            <img th:src="${product.image}"
+                 alt="Product Image"
+                 class="w-full h-full object-cover hover:opacity-90 transition">
+        </div>
+
+        <!-- Product Info -->
+        <div class="p-5 flex-1">
+            <h2 class="text-lg font-bold text-gray-900 mb-1 truncate">[[${product.name}]]</h2>
+            <p class="text-sm text-gray-600 mb-2 h-12 overflow-hidden">[[${product.description}]]</p>
+            <div class="flex items-center justify-between mt-4">
+                <span class="text-indigo-600 font-bold text-lg">$[[${product.price}]]</span>
+                <span class="text-gray-500 text-sm">Qty: [[${product.quantity}]]</span>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="px-5 pb-5 flex gap-3">
+            <a th:href="@{/product-view/{id}(id=${product.id})}"
+               class="w-1/2 text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg font-semibold transition duration-300">
+                View
+            </a>
+            <a th:href="@{/add-to-cart/{id}(id=${product.id})}"
+               class="w-1/2 text-center bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-semibold transition duration-300">
+                Add to Cart
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Empty State -->
+<div th:if="${#lists.isEmpty(products)}"
+     class="text-center mt-10 bg-white p-8 rounded-xl shadow-md w-full max-w-lg">
+    <p class="text-xl font-semibold text-gray-600 mb-3">No products available</p>
+    <p class="text-gray-500">Check back soon or browse our latest arrivals.</p>
+</div>
+
+</body>
+</html>

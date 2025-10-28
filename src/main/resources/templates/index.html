@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:href="@{/css/style.css}" rel="stylesheet" />
+    <title>Index Page</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div>
+                <img th:src="@{/images/image.png}" />
+            </div>
+            <ul>
+                <li><a th:href="@{/add-product}">Add product</a></li>
+                <li><a th:href="@{/list-products}">List products</a></li>
+                <li><a th:href="@{/shop}">Shop</a></li>
+                <li><a th:href="@{/cart}">Cart</a></li>
+                <li><a th:href="@{/orders}">Orders</a></li>
+                <li><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+</body>
+</html>

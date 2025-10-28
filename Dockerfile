@@ -1,9 +1,18 @@
-FROM eclipse-temurin:21-jdk
+#
+# Build stage
+#
+FROM maven:3.8.3-openjdk-17 AS build
+COPY . .
+RUN mvn clean install
 
-WORKDIR /app
+#
+# Package stage
+#
+FROM eclipse-temurin:17-jdk
 
-COPY target/app.jar .
+COPY --from=build /target/app.jar app.jar
 
+# ENV PORT=8080
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["java","-jar","app.jar"]
